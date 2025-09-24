@@ -1,201 +1,215 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #84a6e9;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rithanya Portfolio</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #0b1d2f; /* dark blue background */
+    overflow-x: hidden;
+  }
 
-        header {
-            background-color: #941919;
-            color: #fff;
-            text-align: center;
-            padding: 2rem 0;
-            position: relative; /* Add this */
-        }
+  /* Canvas for star animation */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
 
-        .header-content h1 {
-            font-size: 2.5rem;
-        }
+  /* Navbar */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    z-index: 2;
+  }
 
-        /* Add styles for the round profile picture */
-        .profile-picture {
-            width: 100px; /* Adjust the size as needed */
-            height: 100px;
-            border-radius: 75%; /* Create a circular shape */
-            object-fit: cover; /* To ensure the image fills the circular area */
-            position: absolute; /* Add this */
-            top: 75px; /* Adjust top position as needed */
-            left: 75px; /* Adjust left position as needed */
-        }
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
 
-        nav {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-        }
+  nav a:hover {
+    color: #00ffff;
+  }
 
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-        }
+  /* Section styling */
+  section {
+    padding: 100px 20px 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
 
-        nav ul li {
-            display: inline;
-            margin: 0 20px;
-        }
+  h2 {
+    font-size: 2.5em;
+    color: yellow;
+    margin-bottom: 40px;
+  }
 
-        nav ul li a {
-            text-decoration: none;
-            color: #fff;
-        }
+  /* Skills bars */
+  .skill {
+    text-align: left;
+    max-width: 600px;
+    margin: 20px auto;
+  }
 
-        .section-content {
-            background-color: #fff;
-            padding: 2rem;
-            margin: 1rem;
-            border-radius: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            text-align: justify;
-        }
+  .skill-name {
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
 
-        .download-button {
-            background-color: #333;
-            color: #fff;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            border-radius: 20px;
-            display: inline-block;
-            margin-top: 10px;
-            align-self: center;
-        }
+  .skill-bar {
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+  }
 
-        .download-button:hover {
-            background-color: #555;
-        }
+  .skill-fill {
+    height: 20px;
+    background: #00ffff;
+    width: 0;
+    border-radius: 10px;
+  }
 
-        footer {
-            text-align: center;
-            padding: 1rem 0;
-            background-color: #333;
-            color: #fff;
-        }
+  /* Project card */
+  .project-card {
+    max-width: 400px;
+    background: rgba(0,0,0,0.6);
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ffff;
+  }
 
-        ul {
-            list-style-type: disc;
-            padding-left: 20px;
-        }
-    </style>
+  .project-card h3 {
+    margin-top: 0;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: 2px solid #00ffff;
+    border-radius: 30px;
+    color: #00ffff;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .contact-btn:hover {
+    background: #00ffff;
+    color: black;
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <!-- Add your profile picture here -->
-            <img src="passport photo.jpg" alt="Your Profile Picture" class="profile-picture">
-            <h1>Pranesh S</h1>
-            <p>Am Mechanical Engineer</p>
-        </div>
-    </header>
 
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#resume">Resume</a></li>
-           
-        </ul>
-    </nav>
+<canvas id="starCanvas"></canvas>
 
-    <section id="about">
-        <div class="section-content">
-            <h2>About Me</h2>
-            <p>I'm a <b>web development</b> expert who is passionate about creating dynamic and user-friendly websites. 
-                I'm driven by the desire to craft high-performance web applications that enhance user experience and provide
-                 seamless digital solutions. With over 7 years of experience in the field, I'm dedicated to staying up to date 
-                 with the latest trends and innovations in the 
-                 web development landscape. I'm also committed to helping others learn more about web technologies, 
-                 best practices, and how to build secure and scalable websites.</p>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Project</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-        </div>
-    </section>
+<section id="home">
+  <h2>Welcome to My Portfolio</h2>
+  <p>I am Rithanya, a web developer passionate about creating interactive websites.</p>
+</section>
 
-    <section id="education">
-        <div class="section-content">
-            <h2>Education</h2>
-            <p>Deemed University  - Mech</p>
-            
-            
-        </div>
-    </section>
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skill">
+    <div class="skill-name">HTML</div>
+    <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-name">CSS</div>
+    <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-name">JavaScript</div>
+    <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-name">PHP</div>
+    <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-name">Java</div>
+    <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+  </div>
+</section>
 
-    <section id="skills">
-        <div class="section-content">
-            <h2>Skills</h2>
-            <ul>
-                <li>React</li>
-                <li>Mern</li>
-                <li>Cloud Computing</li>
-                <li>Python</li>
-                <li>Spring</li>
-                <li>ML & AI</li>
-                <li>java</li>
-                <li>c++</li>
-                <li>Java script</li>
-            </ul>
-        </div>
-    </section>
+<section id="projects">
+  <h2>Project</h2>
+  <div class="project-card">
+    <h3>Portfolio Website</h3>
+    <p>A responsive portfolio built with HTML, CSS, and a modern animated background.</p>
+    <a href="#contact" class="contact-btn">Contact Me</a>
+  </div>
+</section>
 
-    <section id="projects">
-        <div class="section-content">
-            <h2>Projects</h2>
-            <ul>
-                <li><a href="#">E Cart website</a></li>
-                <li><a href="#">Cloud Security IBM</a></li>
-                <li><a href="#">IBM chatbot</a></li>
-                <li><a href="#">College Portal</a></li> 
-                <!-- Add more project links here -->
-            </ul>
-        </div>
-    </section>
+<script>
+  // Star animation
+  const canvas = document.getElementById('starCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  const starCount = 100;
 
-    <section id="resume">
-    
-        <div class="section-content">
-            <center>
-            <h2>Resume</h2>
-            <a href="file.pdf" target="_blank" class="download-button">Download CV</a>
-        </center>
-        </div>
-        
-    </section>
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
 
-    <footer>
-        <p>&copy; 2025 Pranesh S</p>
-    </footer>
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
 
-    <script>
-        // Smooth scrolling to section when clicking on navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
+  function createStars() {
+    stars = [];
+    for (let i = 0; i < starCount; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2,
+        speed: Math.random() * 0.5 + 0.1
+      });
+    }
+  }
 
-                const targetId = this.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
+  function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ffff';
+    stars.forEach(star => {
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+      ctx.fill();
+      star.y -= star.speed;
+      if (star.y < 0) star.y = canvas.height;
+    });
+    requestAnimationFrame(animateStars);
+  }
 
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+  createStars();
+  animateStars();
+</script>
+
 </body>
 </html>
