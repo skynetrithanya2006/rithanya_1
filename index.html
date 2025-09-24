@@ -115,6 +115,42 @@
     background: #00ffff;
     color: black;
   }
+
+  /* Contact section */
+  #contact h2 {
+    font-size: 2.5em;
+    color: yellow;
+    margin-bottom: 20px;
+  }
+
+  #contact p {
+    margin-bottom: 30px;
+  }
+
+  #contact input, #contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(0,0,0,0.6);
+    color: white;
+  }
+
+  #contact button {
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: 2px solid #00ffff;
+    background: none;
+    color: #00ffff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #contact button:hover {
+    background: #00ffff;
+    color: black;
+  }
 </style>
 </head>
 <body>
@@ -165,6 +201,24 @@
     <p>A responsive portfolio built with HTML, CSS, and a modern animated background.</p>
     <a href="#contact" class="contact-btn">Contact Me</a>
   </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+  
+  <form>
+    <label for="name">Name</label><br>
+    <input type="text" id="name" name="name" placeholder="Your Name"><br>
+    
+    <label for="email">Email</label><br>
+    <input type="email" id="email" name="email" placeholder="Your Email"><br>
+    
+    <label for="message">Message</label><br>
+    <textarea id="message" name="message" rows="5" placeholder="Your Message"></textarea><br>
+    
+    <button type="submit">Send Message</button>
+  </form>
 </section>
 
 <script>
